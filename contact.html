@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact | Best Sites – Ndifuna Abdullah</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <!-- EmailJS SDK — free email sending from HTML forms -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">⬡</span> Best<span>Sites</span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#projects">Projects</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="pricing.html">Pricing</a></li>
+                <li><a href="contact.html" class="nav-cta active">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="page-hero">
+        <div class="hero-bg">
+            <div class="hero-grid"></div>
+            <div class="hero-orb orb1"></div>
+        </div>
+        <div class="page-hero-content">
+            <p class="section-label">Let's Talk</p>
+            <h1>Start Your <span class="gradient-text">Project</span></h1>
+            <p>Fill the form or reach out directly — we respond within 24 hours.</p>
+        </div>
+    </section>
+
+    <!-- CONTACT LAYOUT -->
+    <section class="contact-section">
+        <div class="section-container contact-layout">
+
+            <!-- LEFT: INFO -->
+            <div class="contact-info">
+                <h2>Get in <span class="gradient-text">Touch</span></h2>
+                <p class="contact-intro">Whether you have a project in mind or just want to know what's possible — we'd
+                    love to hear from you.</p>
+
+                <div class="contact-cards">
+                    <div class="contact-card">
+                        <div class="cc-icon"><i class="fab fa-whatsapp"></i></div>
+                        <div>
+                            <strong>WhatsApp</strong>
+                            <a href="https://wa.me/256782108704" target="_blank">+256 782 108 704</a>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="cc-icon"><i class="fa fa-envelope"></i></div>
+                        <div>
+                            <strong>Email</strong>
+                            <a href="mailto:ndifuna762@gmail.com">ndifuna762@gmail.com</a>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="cc-icon"><i class="fa fa-map-marker-alt"></i></div>
+                        <div>
+                            <strong>Location</strong>
+                            <span>Entebbe, Uganda</span>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="cc-icon"><i class="fa fa-clock"></i></div>
+                        <div>
+                            <strong>Response Time</strong>
+                            <span>Within 24 hours</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-social">
+                    <p>Find us on:</p>
+                    <a href="https://wa.me/256782108704" target="_blank" class="social-btn wa">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- RIGHT: FORM -->
+            <div class="contact-form-wrap">
+
+
+                <div class="form-card">
+                    <h3>Send a Message</h3>
+                    <p class="form-note" id="planNote"></p>
+
+                    <form id="contactForm" novalidate>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="from_name">Your Name *</label>
+                                <input type="text" id="from_name" name="from_name" placeholder="e.g. Kirabo Angel"
+                                    required />
+                                <span class="form-error" id="nameErr"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="from_email">Email Address *</label>
+                                <input type="email" id="from_email" name="from_email" placeholder="you@example.com"
+                                    required />
+                                <span class="form-error" id="emailErr"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">Phone / WhatsApp</label>
+                                <input type="tel" id="phone" name="phone" placeholder="+256 7XX XXX XXX" />
+                            </div>
+                            <div class="form-group">
+                                <label for="service_type">Service Needed</label>
+                                <select id="service_type" name="service_type">
+                                    <option value="School Website">School Website</option>
+                                    <option value="Company Website">Company Website</option>
+                                    <option value="E-Commerce Store">E-Commerce Store</option>
+                                    <option value="Portfolio Site">Portfolio Site</option>
+                                    <option value="Landing Page">Landing Page</option>
+                                    <option value="Other">Other / Not Sure</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Tell me about your project *</label>
+                            <textarea id="message" name="message" rows="5"
+                                placeholder="Describe your website idea, what pages you need, timeline, budget, etc."
+                                required></textarea>
+                            <span class="form-error" id="msgErr"></span>
+                        </div>
+
+                        <button type="submit" class="btn-primary btn-submit" id="submitBtn">
+                            <span id="submitText">Send Message</span>
+                            <i class="fa fa-paper-plane" id="submitIcon"></i>
+                        </button>
+
+                    </form>
+
+                    <!-- SUCCESS / ERROR ALERTS -->
+                    <div class="form-alert success" id="successAlert">
+                        <i class="fa fa-check-circle"></i>
+                        <div>
+                            <strong>Message sent!</strong>
+                            <p>Thanks for reaching out. We'll get back to you within 24 hours.</p>
+                        </div>
+                    </div>
+                    <div class="form-alert error" id="errorAlert">
+                        <i class="fa fa-exclamation-circle"></i>
+                        <div>
+                            <strong>Oops!</strong>
+                            <p>Something went wrong. Please try again or WhatsApp us directly.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="index.html" class="logo"><span class="logo-icon">⬡</span> Best<span>Sites</span></a>
+                <p>Professional web development for Uganda and beyond.</p>
+                <div class="footer-social">
+                    <a href="https://wa.me/256782108704" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    <a href="mailto:ndifuna762@gmail.com"><i class="fa fa-envelope"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#projects">Projects</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Get in Touch</h4>
+                <ul>
+                    <li><i class="fa fa-envelope"></i> ndifuna762@gmail.com</li>
+                    <li><i class="fab fa-whatsapp"></i> +256 782 108 704</li>
+                    <li><i class="fa fa-map-marker-alt"></i> Kampala, Uganda</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Best Sites · Ndifuna Abdullah · All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/256782108704?text=Hello%20Best%20Sites%2C%20I%20need%20a%20website!" class="whatsapp-float"
+        target="_blank" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+        <span class="wa-tooltip">Chat with us!</span>
+    </a>
+
+    <script>
+       
+        const EMAILJS_PUBLIC_KEY = "nVu2-z5K2HZzHRvLD";   
+        const EMAILJS_SERVICE_ID = "service_a4uo12b";   
+        const EMAILJS_TEMPLATE_ID = "template_7wbmtrv"; 
+        // ============================================================
+
+        emailjs.init(EMAILJS_PUBLIC_KEY);
+
+        // Pre-fill plan from URL
+        const urlPlan = new URLSearchParams(window.location.search).get("plan");
+        if (urlPlan) {
+            const sel = document.getElementById("service_type");
+            const note = document.getElementById("planNote");
+            const map = { starter: "Starter Package", professional: "Professional Package", enterprise: "Enterprise Package" };
+            if (map[urlPlan]) {
+                const opts = sel.options;
+                note.textContent = "You selected: " + map[urlPlan];
+                note.style.display = "block";
+            }
+        }
+
+        // Form submit
+        document.getElementById("contactForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            hideAlerts();
+            if (!validateForm()) return;
+
+            const btn = document.getElementById("submitBtn");
+            const txt = document.getElementById("submitText");
+            const ico = document.getElementById("submitIcon");
+            btn.disabled = true;
+            txt.textContent = "Sending...";
+            ico.className = "fa fa-spinner fa-spin";
+
+            emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, "#contactForm")
+                .then(() => {
+                    document.getElementById("successAlert").style.display = "flex";
+                    document.getElementById("contactForm").reset();
+                    btn.disabled = false;
+                    txt.textContent = "Send Message";
+                    ico.className = "fa fa-paper-plane";
+                })
+                .catch(() => {
+                    document.getElementById("errorAlert").style.display = "flex";
+                    btn.disabled = false;
+                    txt.textContent = "Send Message";
+                    ico.className = "fa fa-paper-plane";
+                });
+        });
+
+        function hideAlerts() {
+            document.getElementById("successAlert").style.display = "none";
+            document.getElementById("errorAlert").style.display = "none";
+        }
+
+        function validateForm() {
+            let ok = true;
+            const name = document.getElementById("from_name").value.trim();
+            const email = document.getElementById("from_email").value.trim();
+            const msg = document.getElementById("message").value.trim();
+            document.getElementById("nameErr").textContent = "";
+            document.getElementById("emailErr").textContent = "";
+            document.getElementById("msgErr").textContent = "";
+            if (!name) { document.getElementById("nameErr").textContent = "Name is required."; ok = false; }
+            if (!email || !/\S+@\S+\.\S+/.test(email)) { document.getElementById("emailErr").textContent = "Valid email required."; ok = false; }
+            if (!msg) { document.getElementById("msgErr").textContent = "Please describe your project."; ok = false; }
+            return ok;
+        }
+    </script>
+    <script src="main.js"></script>
+</body>
+
+</html>
